@@ -150,9 +150,23 @@
     per brick. Please refer to the paper for the full protocol and analysis.
   </p>
   <div class="table-block">
+    <p class="table-intro">
+      <strong>Ablation.</strong> Each configuration is named <em>predicate</em>/<em>rollout</em>:
+      the first part is the feasibility predicate the planner uses to screen candidate actions,
+      and the second says whether it looks ahead with a multi-step rollout
+      (<em>rollout</em>) or acts greedily (<em>none</em>). Every configuration uses the same
+      exact check before an action is committed.
+    </p>
+    <dl class="arm-list">
+      <dt>seq/none</dt><dd>No feasibility predicate and no rollout; relies entirely on the per-step commit-time check.</dd>
+      <dt>reach/none</dt><dd>A reachability gate, without rollout.</dd>
+      <dt>reach/rollout</dt><dd>A reachability gate with look-ahead.</dd>
+      <dt>wm/rollout (ours)</dt><dd>Our full method: the learned collision and stability heads of the world model, paired with rollout.</dd>
+      <dt>oracle/none</dt><dd>An exact-oracle predicate without rollout, shown for reference: its verdicts are exact, but it cannot afford look-ahead.</dd>
+    </dl>
     <table>
       <caption>Predicate ablation (group size up to 5)</caption>
-      <thead><tr><th>Predicate</th><th>Success</th><th>McNemar</th><th>Oracle calls / brick</th></tr></thead>
+      <thead><tr><th>Predicate / rollout</th><th>Success</th><th>McNemar</th><th>Oracle calls / brick</th></tr></thead>
       <tbody>
       <tr><td>seq/none</td><td>0.789</td><td>—</td><td>2.07</td></tr>
       <tr><td>reach/none</td><td>0.789</td><td>0:0, p &gt; 0.05</td><td>2.07</td></tr>
@@ -170,19 +184,26 @@
       <thead><tr><th>Method</th><th>Success (k/n)</th><th>McNemar</th></tr></thead>
       <tbody>
       <tr class="group"><td colspan="3">75-structure small set (9&ndash;32 bricks)</td></tr>
-      <tr><td>WorkBenchMark</td><td>0.480 (36/75)</td><td>13:0, p &lt; 10<sup>&minus;3</sup></td></tr>
-      <tr><td>ASAP (GNN)</td><td>0.347 (26/75)</td><td>23:0, p &lt; 10<sup>&minus;6</sup></td></tr>
+      <tr><td>WorkBenchMark (Ma et al., 2026)</td><td>0.480 (36/75)</td><td>13:0, p &lt; 10<sup>&minus;3</sup></td></tr>
+      <tr><td>ASAP (GNN; Tian et al., 2024)</td><td>0.347 (26/75)</td><td>23:0, p &lt; 10<sup>&minus;6</sup></td></tr>
       <tr><td>Ours (single-brick actions only)</td><td>0.653 (49/75)</td><td>—</td></tr>
       <tr class="ours"><td>Ours (groups of up to 5 bricks)</td><td>1.000 (75/75)</td><td>—</td></tr>
       <tr><td>Exact oracle + look-ahead</td><td>0.587 (44/75)</td><td>—</td></tr>
       <tr class="group"><td colspan="3">1,200-structure set</td></tr>
-      <tr><td>H-WM</td><td>0.343 (411/1200)</td><td>673:10, p &lt; 10<sup>&minus;140</sup></td></tr>
-      <tr><td>OR solver</td><td>0.312 (374/1200)</td><td>720:2, p &lt; 10<sup>&minus;156</sup></td></tr>
-      <tr><td>PhysWorld</td><td>0.809 (971/1200)</td><td>157:36, p &lt; 10<sup>&minus;17</sup></td></tr>
+      <tr><td>H-WM (Huang et al., 2026)</td><td>0.343 (411/1200)</td><td>673:10, p &lt; 10<sup>&minus;140</sup></td></tr>
+      <tr><td>OR solver (Culbertson et al., 2019)</td><td>0.312 (374/1200)</td><td>720:2, p &lt; 10<sup>&minus;156</sup></td></tr>
+      <tr><td>PhysWorld (Mao et al., 2025)</td><td>0.809 (971/1200)</td><td>157:36, p &lt; 10<sup>&minus;17</sup></td></tr>
       <tr class="ours"><td>Ours (groups of up to 5 bricks)</td><td>0.910 (1092/1200)</td><td>—</td></tr>
       </tbody>
     </table>
     <p class="table-note">McNemar compares each baseline with our method on the same set: WorkBenchMark and ASAP against Ours (single-brick actions only) on the 75-structure small set; H-WM, OR solver and PhysWorld against Ours (groups of up to 5 bricks) on the 1,200-structure set, stratified by brick count. Success counts timeouts as failures.</p>
+    <ul class="baseline-list">
+      <li><strong>WorkBenchMark</strong> (Ma et al., 2026): planner-based assembly-by-disassembly baseline. <em>WorkBenchMark: A LEGO-Based Assembly Benchmark with an Assembly-by-Disassembly Baseline for the Smart Manufacturing League.</em> arXiv.</li>
+      <li><strong>ASAP</strong> (Tian et al., 2024): planner-based sequence planning with a learned GNN guide. <em>ASAP: Automated Sequence Planning for Complex Robotic Assembly with Physical Feasibility.</em> ICRA.</li>
+      <li><strong>H-WM</strong> (Huang et al., 2026): LLM-scale logical world model. <em>Robotic Task and Motion Planning Guided by Hierarchical World Model.</em> arXiv:2602.11291.</li>
+      <li><strong>OR solver</strong> (Culbertson et al., 2019): optimization baseline, an exact constraint solver. <em>Multi-Robot Assembly Sequencing via Discrete Optimization.</em> IROS.</li>
+      <li><strong>PhysWorld</strong> (Mao et al., 2025): world-model baseline with a learned residual policy. <em>Robot Learning from a Physical World Model.</em> arXiv:2511.07416.</li>
+    </ul>
   </div>
 </section>
 
