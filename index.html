@@ -169,17 +169,20 @@
       <caption>Baseline comparisons</caption>
       <thead><tr><th>Method</th><th>Success (k/n)</th><th>McNemar</th></tr></thead>
       <tbody>
+      <tr class="group"><td colspan="3">75-structure small set (9&ndash;32 bricks)</td></tr>
       <tr><td>WorkBenchMark</td><td>0.480 (36/75)</td><td>13:0, p &lt; 10<sup>&minus;3</sup></td></tr>
       <tr><td>ASAP (GNN)</td><td>0.347 (26/75)</td><td>23:0, p &lt; 10<sup>&minus;6</sup></td></tr>
       <tr><td>Ours (single-brick actions only)</td><td>0.653 (49/75)</td><td>—</td></tr>
       <tr class="ours"><td>Ours (groups of up to 5 bricks)</td><td>1.000 (75/75)</td><td>—</td></tr>
       <tr><td>Exact oracle + look-ahead</td><td>0.587 (44/75)</td><td>—</td></tr>
+      <tr class="group"><td colspan="3">1,200-structure set</td></tr>
       <tr><td>H-WM</td><td>0.343 (411/1200)</td><td>673:10, p &lt; 10<sup>&minus;140</sup></td></tr>
       <tr><td>OR solver</td><td>0.312 (374/1200)</td><td>720:2, p &lt; 10<sup>&minus;156</sup></td></tr>
       <tr><td>PhysWorld</td><td>0.809 (971/1200)</td><td>157:36, p &lt; 10<sup>&minus;17</sup></td></tr>
+      <tr class="ours"><td>Ours (groups of up to 5 bricks)</td><td>0.910 (1092/1200)</td><td>—</td></tr>
       </tbody>
     </table>
-    <p class="table-note">WorkBenchMark and ASAP: 75-structure small set (9&ndash;32 bricks). H-WM, PhysWorld and OR solver: 1,200-structure set, stratified by brick count. Success counts timeouts as failures.</p>
+    <p class="table-note">McNemar compares each baseline with our method on the same set: WorkBenchMark and ASAP against Ours (single-brick actions only) on the 75-structure small set; H-WM, OR solver and PhysWorld against Ours (groups of up to 5 bricks) on the 1,200-structure set, stratified by brick count. Success counts timeouts as failures.</p>
   </div>
 </section>
 
