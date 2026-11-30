@@ -150,13 +150,6 @@
     per brick. Please refer to the paper for the full protocol and analysis.
   </p>
   <div class="table-block">
-    <p class="table-intro">
-      <strong>Ablation.</strong> Each configuration is named <em>predicate</em>/<em>rollout</em>:
-      the first part is the feasibility predicate the planner uses to screen candidate actions,
-      and the second says whether it looks ahead with a multi-step rollout
-      (<em>rollout</em>) or acts greedily (<em>none</em>). Every configuration uses the same
-      exact check before an action is committed.
-    </p>
     <dl class="arm-list">
       <dt>seq/none</dt><dd>No feasibility predicate and no rollout; relies entirely on the per-step commit-time check.</dd>
       <dt>reach/none</dt><dd>A reachability gate, without rollout.</dd>

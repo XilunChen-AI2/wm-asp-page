@@ -147,7 +147,6 @@ tr.ours td { font-weight: 700; background: #eef5ff; }
 tr.group td { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .02em; padding-top: 14px; }
 
 .table-note { margin: 9px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
-.table-intro { margin: 0 0 8px; font-size: 15px; line-height: 1.55; }
 .arm-list { margin: 0 0 16px; display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 15px; line-height: 1.5; }
 .arm-list dt { font-weight: 600; white-space: nowrap; }
 .arm-list dd { margin: 0; color: var(--muted); }
